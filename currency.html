@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter - CalcHub</title>
+  <link rel="stylesheet" href="currencyCSS.css">
+  
+</head>
+<body>
+  <div class="calc-container">
+    <h2>Currency Converter</h2>
+    <input type="number" id="amount" placeholder="Enter amount">
+    <select id="from">
+      <option value="INR">INR</option>
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+    </select>
+    <select id="to">
+      <option value="USD">USD</option>
+      <option value="INR">INR</option>
+      <option value="EUR">EUR</option>
+    </select>
+    <button onclick="convertCurrency()">Convert</button>
+    <p id="result">Result:</p>
+    <a href="index.html" class="back">⬅ Back to Home</a>
+  </div>
+
+  <script>
+    const rates = { INR: 1, USD: 0.012, EUR: 0.011 };
+    function convertCurrency() {
+      let amt = parseFloat(document.getElementById("amount").value);
+      let from = document.getElementById("from").value;
+      let to = document.getElementById("to").value;
+      if (isNaN(amt)) return document.getElementById("result").innerText = "Enter valid amount!";
+      let inINR = amt / rates[from];
+      let result = (inINR * rates[to]).toFixed(2);
+      document.getElementById("result").innerText = `Result: ${result} ${to}`;
+    }
+  </script>
+</body>
+</html>

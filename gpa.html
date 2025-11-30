@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPA Calculator - CalcHub</title>
+  <link rel="stylesheet" href="gpaCSS.css">
+  
+</head>
+<body>
+  <div class="calc-container">
+    <h2>GPA / CGPA Calculator</h2>
+    <input type="number" id="sub1" placeholder="Subject 1 GPA">
+    <input type="number" id="sub2" placeholder="Subject 2 GPA">
+    <input type="number" id="sub3" placeholder="Subject 3 GPA">
+    <input type="number" id="sub4" placeholder="Subject 4 GPA">
+    <button onclick="calcGPA()">Calculate</button>
+    <p id="result">Result:</p>
+    <a href="index.html" class="back">⬅ Back to Home</a>
+  </div>
+
+  <script>
+    function calcGPA() {
+      let arr = [
+        parseFloat(document.getElementById("sub1").value),
+        parseFloat(document.getElementById("sub2").value),
+        parseFloat(document.getElementById("sub3").value),
+        parseFloat(document.getElementById("sub4").value)
+      ];
+      let valid = arr.filter(x => !isNaN(x));
+      if (valid.length === 0) return document.getElementById("result").innerText = "Enter at least one GPA!";
+      let avg = (valid.reduce((a,b)=>a+b,0) / valid.length).toFixed(2);
+      document.getElementById("result").innerText = `Your GPA/CGPA: ${avg}`;
+    }
+  </script>
+</body>
+</html>

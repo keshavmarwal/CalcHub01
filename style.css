@@ -1,0 +1,319 @@
+/* style.css - for CalcHub */
+
+/* Import a nice system font (falls back to system-ui) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+:root {
+  /* Background Colors */
+  --bg-1: #0f1724;                 /* deep navy */
+  --bg-2: #10233a;                 /* slightly lighter */
+
+  /* Accent Colors */
+  --accent: #6ee7b7;               /* mint accent */
+  --accent-2: #60a5fa;             /* blue accent */
+
+  /* Glassmorphism Shades */
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --glass: rgba(255, 255, 255, 0.06);
+  --soft: rgba(255, 255, 255, 0.06);
+
+  /* Text & Muted */
+  --muted: rgba(255, 255, 255, 0.75);
+
+  /* UI Elements */
+  --radius: 14px;
+  --shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+
+  /* Gradient Background */
+  --background: linear-gradient(135deg, #42a48d, #5d4dc9);
+
+  /* Spacing */
+  --gap: 20px;
+}
+
+
+*{box-sizing: border-box; margin:0; padding:0}
+html,body{height:100%}
+body{
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  color: #e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  background:  var(--background);
+  padding-bottom:60px;
+}
+
+/* ====== NAVBAR ====== */
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--gap);
+  padding:18px 36px;
+  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 6px 20px rgba(2,6,23,0.35);
+}
+ 
+
+.navbar h1{
+  font-weight:700;
+  letter-spacing:0.4px;
+  font-size:20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* small accent pill next to brand */
+.navbar h1::before{
+  content:"";
+  width:12px;
+  height:12px;
+  border-radius:4px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 4px 10px rgba(96,165,250,0.15);
+}
+
+.navbar ul{
+  list-style:none;
+  display:flex;
+  gap:20px;
+  align-items:center;
+}
+
+.navbar a{
+  color:var(--muted);
+  text-decoration:none;
+  font-weight:500;
+  padding:6px 10px;
+  border-radius:8px;
+  transition: all 180ms ease;
+  font-size:14px;
+}
+
+.navbar a:hover{
+  color: white;
+  transform: translateY(-3px);
+  background: rgba(255,255,255,0.03);
+}
+/* home button */
+#gotohome button{
+  
+    background-color: transparent;
+    margin-top: 10px;
+    margin-left: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+   
+
+}
+/* #gotohome button a{
+  color: white;
+  font-size: 15px
+} */
+
+#gotohome :hover{
+background-color: #57c5ad; 
+color: rgb(15, 14, 14);
+  
+  font-size: 25px;
+}
+/* TOOLS*/
+@import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+
+/* Container */
+#tools {
+  width: 100%;
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* Horror Heading */
+#tools h1 {
+  font-family: 'Creepster', cursive;   /* horror font */
+  font-size: 60px;
+  color: #f6f5f7;                      /* blood red */
+  text-shadow: 3px 3px 10px rgb(232, 128, 228), 
+               0 0 25px rgb(225, 125, 227);           /* glowing horror effect */
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+/* ====== HERO ====== */
+.hero{
+  max-width:1100px;
+  margin:36px auto 26px;
+  padding:48px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  box-shadow: var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  position:relative;
+  overflow:hidden;
+}
+
+/* decorative blobs */
+.hero::after{
+  content:"";
+  position:absolute;
+  right:-120px;
+  top:-60px;
+  width:360px;
+  height:360px;
+  background: radial-gradient(circle at 30% 30%, rgba(96,165,250,0.12), transparent 30%),
+              radial-gradient(circle at 70% 70%, rgba(110,231,183,0.08), transparent 30%);
+  filter: blur(35px);
+  transform: rotate(15deg);
+  pointer-events:none;
+  z-index:0;
+}
+
+.hero h2{
+  font-size:32px;
+  font-weight:700;
+  z-index:1;
+  letter-spacing:-0.2px;
+}
+
+.hero p{
+  color: rgba(230,238,248,0.85);
+  max-width:780px;
+  z-index:1;
+  font-weight:400;
+}
+
+/* primary button */
+.btn{
+  display:inline-block;
+  margin-top:6px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #02203a;
+  border:none;
+  padding:12px 18px;
+  font-weight:700;
+  border-radius:12px;
+  cursor:pointer;
+  box-shadow: 0 8px 24px rgba(96,165,250,0.12);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  width:fit-content;
+  z-index:1;
+}
+
+.btn:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(96,165,250,0.18);
+}
+
+/* ====== TOOLS GRID ====== */
+.tools{
+  max-width:1200px;
+  margin:34px auto;
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:22px;
+  padding:0 18px;
+}
+
+/* card */
+.tool-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px;
+  padding:20px;
+  min-height:140px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:10px;
+  border: 1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.45);
+  transition: transform 200ms cubic-bezier(.2,.9,.3,1), box-shadow 200ms;
+  position:relative;
+  overflow:hidden;
+}
+
+/* subtle highlight stripe */
+.tool-card::before{
+  content:"";
+  position:absolute;
+  left:-40%;
+  top:-30%;
+  width:220%;
+  height:200%;
+  background: linear-gradient(90deg, rgba(110,231,183,0.03), rgba(96,165,250,0.03));
+  transform: rotate(-12deg);
+  pointer-events:none;
+}
+
+.tool-card h3{
+  font-size:18px;
+  font-weight:700;
+  z-index:2;
+}
+
+.tool-card p{
+  color: rgba(230,238,248,0.75);
+  font-size:14px;
+  z-index:2;
+}
+
+/* link / open button inside card */
+.open-btn{
+  align-self:flex-start;
+  text-decoration:none;
+  padding:8px 14px;
+  border-radius:10px;
+  background: rgba(255,255,255,0.03);
+  color:var(--muted);
+  font-weight:600;
+  border: 1px solid rgba(255,255,255,0.03);
+  transition: all 160ms ease;
+  z-index:2;
+}
+
+.open-btn:hover{
+  transform: translateY(-4px);
+  background: linear-gradient(90deg, rgba(110,231,183,0.12), rgba(96,165,250,0.12));
+  color: #021427;
+  border-color: rgba(255,255,255,0.02);
+  box-shadow: 0 10px 30px rgba(16,35,58,0.45);
+}
+
+/* card hover lifts it */
+.tool-card:hover{
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 50px rgba(2,6,23,0.6);
+}
+
+/* ====== Responsiveness ====== */
+@media (max-width:1080px){
+  .tools{ grid-template-columns: repeat(2, 1fr); padding:0 16px; }
+  .hero{ margin:24px 16px; padding:34px; }
+  .navbar{ padding:14px 20px; }
+}
+
+@media (max-width:700px){
+  .tools{ grid-template-columns: 1fr; gap:16px; padding:0 12px; }
+  .hero h2{ font-size:24px; }
+  .hero{ padding:22px; margin:18px 12px; border-radius:12px; }
+  .navbar ul{ display:none; } /* for tiny screens, hide nav list - you can add a mobile menu later */
+  .navbar h1{ font-size:18px; }
+}
+
+/* small accessibility improvements */
+a:focus, button:focus {
+  outline: 3px solid rgba(96,165,250,0.18);
+  outline-offset: 3px;
+  border-radius:8px;
+}

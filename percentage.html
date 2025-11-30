@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Percentage Calculator - CalcHub</title>
+  <link rel="stylesheet" href="percentageCSS.css">
+ 
+</head>
+<body>
+  <div class="calc-container">
+    <h2>Percentage / Discount Calculator</h2>
+    <input type="number" id="amount" placeholder="Enter original amount">
+    <input type="number" id="discount" placeholder="Enter discount %">
+    <button onclick="calcDiscount()">Calculate</button>
+    <p id="result">Result:</p>
+    <a href="index.html" class="back">⬅ Back to Home</a>
+  </div>
+
+  <script>
+    function calcDiscount() {
+      let amt = parseFloat(document.getElementById("amount").value);
+      let disc = parseFloat(document.getElementById("discount").value);
+      if (isNaN(amt) || isNaN(disc)) return document.getElementById("result").innerText = "Enter valid values!";
+      let saved = (amt * disc) / 100;
+      let final = amt - saved;
+      document.getElementById("result").innerText = `You save ₹${saved.toFixed(2)} | Final Price: ₹${final.toFixed(2)}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator - CalcHub</title>
+  <link rel="stylesheet" href="bmiCSS.css">
+ 
+</head>
+<body>
+  <div class="calc-container">
+    <h2>BMI Calculator</h2>
+    <input type="number" id="weight" placeholder="Enter weight (kg)">
+    <input type="number" id="height" placeholder="Enter height (cm)">
+    <button onclick="calcBMI()">Calculate</button>
+    <p id="result">Result:</p>
+    <a href="index.html" class="back">⬅ Back to Home</a>
+  </div>
+
+  <script>
+    function calcBMI() {
+      let w = parseFloat(document.getElementById("weight").value);
+      let h = parseFloat(document.getElementById("height").value) / 100;
+      if (isNaN(w) || isNaN(h)) return document.getElementById("result").innerText = "Enter valid inputs!";
+      let bmi = (w / (h * h)).toFixed(2);
+      let status = bmi < 18.5 ? "Underweight" : bmi < 25 ? "Normal" : bmi < 30 ? "Overweight" : "Obese";
+      document.getElementById("result").innerText = `BMI: ${bmi} (${status})`;
+    }
+  </script>
+</body>
+</html>
